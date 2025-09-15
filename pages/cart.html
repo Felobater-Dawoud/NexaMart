@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="HandheldFriendly" content="true"/>
+  <meta name="format-detection" content="telephone=yes"/>
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+
+      <a class="navbar-brand ms-3" href="index.html">
+        <img src="../images/logo.png" width="85" height="85" alt="Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+        <form class="d-flex align-items-center flex-column flex-lg-row gap-2 gap-lg-3 mt-3 mt-lg-0">
+
+          <a href="Login.html" class="btn btn-outline-success" id="LoginBtn">Login</a>
+          <a href="Register.html" class="btn btn-outline-success" id="RegisterBtn">Register</a>
+
+          <div id="UserInfo" class="d-none d-flex align-items-center flex-column flex-lg-row gap-3">
+            <span class="fw-bold fs-5 me-4" id="UserNameText">Hello, User</span>
+
+            <div class="cart-icon position-relative me-4">
+              <i class="fas fa-shopping-cart text-primary fa-lg fs-3 shopping-cart" id="CartIcon"></i>
+              <span class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="CartCount">0</span>
+              <div id="ChoosenProducts" class="cart-dropdown position-absolute bg-white shadow p-3 d-none" style="width:300px; max-height:400px; overflow-y:auto;">
+                <div id="CartItems"></div>
+                <div class="cart-footer mt-2">
+                  <a href="cart.html" class="btn btn-primary btn-sm w-100">View All Products</a>
+                </div>
+              </div>
+            </div>
+
+            <a href="index.html" class="btn btn-outline-danger me-4" id="LogoutBtn">Logout</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+<div class="container py-5">
+
+  <!-- ===== Page Header ===== -->
+  <div class="text-center mb-5">
+    <h2>Shopping Cart & Wishlist</h2>
+  </div>
+
+  <!-- ===== Cart Section ===== -->
+  <h4 class="section-title">Your Cart</h4>
+  <div id="CartEmptyMsg">Your cart is empty</div>
+  <div class="row" id="MainCartList"></div>
+  <div class="text-end fw-bold fs-5 mt-3" id="CartTotalPrice"></div>
+
+  <hr class="my-5">
+
+  <!-- ===== Wishlist Section ===== -->
+  <h4 class="section-title">Your Wishlist</h4>
+  <div id="WishlistEmptyMsg">Your wishlist is empty</div>
+  <div class="row" id="WishlistContainer"></div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const cartContainer = document.getElementById('MainCartList');
+  const wishlistContainer = document.getElementById('WishlistContainer');
+  const cartEmptyMsg = document.getElementById('CartEmptyMsg');
+  const wishlistEmptyMsg = document.getElementById('WishlistEmptyMsg');
+  const cartTotalPriceEl = document.getElementById('CartTotalPrice');
+  const CartItemsDropdown = document.getElementById('CartItems');
+
+  function getCart() { return JSON.parse(localStorage.getItem('Cart')) || []; }
+  function saveCart(c) { localStorage.setItem('Cart', JSON.stringify(c)); }
+  function getWishlist() { return JSON.parse(localStorage.getItem('Wishlist')) || []; }
+  function saveWishlist(w) { localStorage.setItem('Wishlist', JSON.stringify(w)); }
+
+  function updateCartCount() {
+    const countEl = document.getElementById('CartCount');
+    const Cart = getCart();
+    let totalQty = Cart.reduce((sum, item) => sum + (item.qty||0), 0);
+    countEl.textContent = totalQty;
+  }
+
+  function renderCartDropdown() {
+    const Cart = getCart();
+    if(Cart.length === 0){
+      CartItemsDropdown.innerHTML = '<p>Your cart is empty</p>';
+    } else {
+      CartItemsDropdown.innerHTML = Cart.map(item => `
+        <div class="d-flex align-items-center mb-2">
+          <img src="${item.image||'../images/placeholder.png'}" style="width:50px;height:50px;object-fit:cover;margin-right:10px;" alt="${item.name}">
+          <div>
+            <p class="mb-0">${item.name}</p>
+            <small>${item.qty} x ${item.price}</small>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ===== Render Cart =====
+  function renderCart() {
+    const Cart = getCart();
+    if (Cart.length === 0) {
+      cartContainer.innerHTML = '';
+      cartEmptyMsg.style.display = 'block';
+      cartTotalPriceEl.textContent = '';
+    } else {
+      cartEmptyMsg.style.display = 'none';
+      let totalCartPrice = 0;
+      cartContainer.innerHTML = Cart.map((item, idx) => {
+        let itemTotal = (parseFloat(item.price.replace('$','')) * item.qty).toFixed(2);
+        totalCartPrice += parseFloat(itemTotal);
+        return `
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="${item.image||'../images/placeholder.png'}" class="card-img-top" style="height:180px;object-fit:cover" alt="${item.name}">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${item.name}</h5>
+                <p class="card-text mb-1">Price: ${item.price}</p>
+                <p class="product-total mb-2">Total: $${itemTotal}</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                  <div class="btn-group" role="group">
+                    <button class="btn btn-outline-secondary decrease-cart" data-idx="${idx}">-</button>
+                    <span class="px-2">${item.qty}</span>
+                    <button class="btn btn-outline-secondary increase-cart" data-idx="${idx}">+</button>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-danger btn-sm remove-cart" data-idx="${idx}">Remove</button>
+                    <button class="btn btn-secondary btn-sm save-to-wishlist" data-idx="${idx}">Save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      cartTotalPriceEl.textContent = `Cart Total: $${totalCartPrice.toFixed(2)}`;
+    }
+    updateCartCount();
+    renderCartDropdown();
+  }
+
+  // ===== Render Wishlist =====
+  function renderWishlist() {
+    const list = getWishlist();
+    if (list.length === 0) {
+      wishlistContainer.innerHTML = '';
+      wishlistEmptyMsg.style.display = 'block';
+    } else {
+      wishlistEmptyMsg.style.display = 'none';
+      wishlistContainer.innerHTML = list.map(item => `
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="${item.image||'../images/placeholder.png'}" class="card-img-top" style="height:180px;object-fit:cover" alt="${item.name}">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${item.name}</h5>
+              <p class="card-text mb-2">Price: ${item.price}</p>
+              <div class="mt-auto d-flex gap-2">
+                <button class="btn btn-primary btn-sm move-to-cart" data-name="${item.name}">Move to Cart</button>
+                <button class="btn btn-danger btn-sm remove-wishlist" data-name="${item.name}">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ===== Event Delegation =====
+  document.addEventListener('click', e => {
+    const incBtn = e.target.closest('.increase-cart');
+    const decBtn = e.target.closest('.decrease-cart');
+    const rmCart = e.target.closest('.remove-cart');
+    const saveBtn = e.target.closest('.save-to-wishlist');
+    const mvBtn = e.target.closest('.move-to-cart');
+    const rmWBtn = e.target.closest('.remove-wishlist');
+
+    let Cart = getCart();
+    let wl = getWishlist();
+
+    if(incBtn){
+      const idx = +incBtn.dataset.idx;
+      if(Cart[idx]) Cart[idx].qty++;
+      saveCart(Cart); renderCart();
+    }
+    if(decBtn){
+      const idx = +decBtn.dataset.idx;
+      if(Cart[idx]){
+        if((Cart[idx].qty||1) > 1) Cart[idx].qty--; else Cart.splice(idx,1);
+        saveCart(Cart); renderCart();
+      }
+    }
+    if(rmCart){
+      const idx = +rmCart.dataset.idx;
+      if(Cart[idx]) { Cart.splice(idx,1); saveCart(Cart); renderCart(); }
+    }
+    if(saveBtn){
+      const idx = +saveBtn.dataset.idx;
+      const item = Cart[idx]; if(!item) return;
+      if(!wl.some(p=>p.name===item.name)) wl.push({name:item.name, price:item.price, image:item.image});
+      Cart.splice(idx,1); saveCart(Cart); saveWishlist(wl);
+      renderCart(); renderWishlist();
+    }
+    if(mvBtn){
+      const name = mvBtn.dataset.name;
+      const item = wl.find(p=>p.name===name); if(!item) return;
+      const idx = Cart.findIndex(c=>c.name===item.name);
+      if(idx===-1) Cart.push({name:item.name, price:item.price, qty:1, image:item.image}); else Cart[idx].qty++;
+      saveCart(Cart);
+      wl = wl.filter(p=>p.name!==name); saveWishlist(wl);
+      renderCart(); renderWishlist();
+    }
+    if(rmWBtn){
+      const name = rmWBtn.dataset.name;
+      wl = wl.filter(p=>p.name!==name); saveWishlist(wl);
+      renderWishlist();
+    }
+  });
+
+  // ===== Toggle Cart Dropdown =====
+  const cartIcon = document.getElementById('CartIcon');
+  const cartDropdown = document.getElementById('ChoosenProducts');
+  cartIcon.addEventListener('click', () => {
+    cartDropdown.classList.toggle('d-none');
+  });
+
+  renderCart();
+  renderWishlist();
+
+});
+</script>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script src="../js/all.min.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="HandheldFriendly" content="true"/>
+  <meta name="format-detection" content="telephone=yes"/>
+  <title>Home Page</title>
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+
+      <a class="navbar-brand ms-3" href="index.html">
+        <img src="../images/logo.png" width="85" height="85" alt="Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+        <form class="d-flex align-items-center flex-column flex-lg-row gap-2 gap-lg-3 mt-3 mt-lg-0">
+
+          <a href="Login.html" class="btn btn-outline-success" id="LoginBtn">Login</a>
+          <a href="Register.html" class="btn btn-outline-success" id="RegisterBtn">Register</a>
+
+          <div id="UserInfo" class="d-none d-flex align-items-center flex-column flex-lg-row gap-3">
+            <span class="fw-bold fs-5 me-4" id="UserNameText">Hello, User</span>
+
+            <div class="cart-icon position-relative me-4">
+
+              <i class="fas fa-shopping-cart text-primary fa-lg fs-3 shopping-cart" id="CartIcon"></i>
+              <span
+                class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="CartCount">0</span>
+              <div id="ChoosenProducts" class="cart-dropdown position-absolute bg-white shadow p-3">
+                <div id="CartItems"></div>
+                <div class="cart-footer">
+                  <a href="cart.html" class="btn btn-primary btn-sm">View All Products</a>
+                </div>
+              </div>
+
+            </div>
+
+            <a href="index.html" class="btn btn-outline-danger me-4" id="LogoutBtn">Logout</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <!-- ////////////////////////////////////////////////////////////////////////////////////////////// -->
+  <div class="container my-5">
+    <div class="row" id="SearchRow">
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <select id="SearchChecking" class="form-select">
+          <option value="" selected disabled>-- Please Select --</option>
+          <option value="SearchByProductName">Search By Product Name</option>
+          <option value="SearchByCategory">Search By Category</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-6 col-lg-6 mb-3">
+        <input type="text" id="SearchInput" class="form-control" placeholder="Search for products...">
+      </div>
+      <div class="col-12 col-md-6 col-lg-2 mb-3">
+        <button class="btn btn-secondary w-75" id="SearchBtn">Search</button>
+      </div>
+    </div>
+  </div>
+  <!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+  <div class="container">
+    <div class="row g-5" id="ProductsRow">
+    </div>
+  </div>
+
+  <!-- //////////////////////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/all.min.js"></script>
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

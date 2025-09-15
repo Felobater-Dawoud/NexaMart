@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register Page</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/all.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-4" href="#"><img src="../images/logo.png" width="90" height="90" alt="Logo" /></a>
+        </div>
+    </nav>
+
+    <div class="container mt-5 bg-light p-4 rounded shadow">
+        <form class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" id="FirstName" placeholder="Enter your first name">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" id="LastName" placeholder="Enter your last name">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="Email" placeholder="Enter your email">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="Password" placeholder="Enter your password">
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary mt-1" id="RegisterBtn">Register</button>
+            </div>
+            <div class="col-12">
+                <p>Already have an account? &MediumSpace;<a href="Login.html" class="text-decoration-none">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/Register.js"></script>
+</body>
+
+</html>
